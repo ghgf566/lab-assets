@@ -21,3 +21,9 @@ School marks describe the lab's academic context; this is a member-operated serv
 Additional developer marks (unchanged SVGs via LobeHub Icons):
 - Google: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/google-color.svg
 - Alibaba: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/alibaba-color.svg
+
+Additional infrastructure logos (unchanged files, CSS display sizing/cropping only):
+- PostgreSQL: https://1000logos.net/wp-content/uploads/2020/08/PostgreSQL-Logo-1536x960.png
+- FalkorDB: https://o6xswp5m6ilbks2z.public.blob.vercel-storage.com/blog-0d91d2932f0aa6394356e6916ba2360183a767e9ff1b9f9eb2e79559c0601020.webp
+- ComfyUI: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/comfyui-color.svg (LobeHub Icons MIT package; trademark retained)
+- llama.cpp: https://github.com/ggml-org/llama-brand/blob/master/logo/svg/cover/llama-cpp/cover-llama-cpp-dark.svg
