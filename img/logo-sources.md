@@ -17,3 +17,7 @@ These logos identify the upstream models, software projects and academic context
 
 Qwen and Stability artwork distributed by LobeHub Icons: https://github.com/lobehub/lobe-icons (MIT package license; trademarks remain with their owners).
 School marks describe the lab's academic context; this is a member-operated service and does not represent an official university platform.
+
+Additional developer marks (unchanged SVGs via LobeHub Icons):
+- Google: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/google-color.svg
+- Alibaba: https://github.com/lobehub/lobe-icons/blob/master/packages/static-svg/icons/alibaba-color.svg
