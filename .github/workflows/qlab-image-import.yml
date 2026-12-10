@@ -1,0 +1,29 @@
+name: Import selected QLab illustrations
+on:
+  push:
+    branches: [qlab-image-import-20261211]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify selected originals
+        shell: bash
+        run: |
+          mkdir -p img/characters
+          cd img/characters
+          if curl --fail --location --retry 2 --max-time 45 'https://img.aigengtu.com/meme/3822.jpg' -o 'gemini-meme-3822.jpg' && file --mime-type -b 'gemini-meme-3822.jpg' | grep -Eq '^image/(jpeg|png)$'; then echo 'Verified gemini-meme-3822.jpg'; else rm -f 'gemini-meme-3822.jpg'; fi
+          if curl --fail --location --retry 2 --max-time 45 'https://img.aigengtu.com/meme/2934.png' -o 'gemini-meme-2934.png' && file --mime-type -b 'gemini-meme-2934.png' | grep -Eq '^image/(jpeg|png)$'; then echo 'Verified gemini-meme-2934.png'; else rm -f 'gemini-meme-2934.png'; fi
+          if curl --fail --location --retry 2 --max-time 45 'https://img.aigengtu.com/meme/3981.jpg' -o 'gemini-meme-3981.jpg' && file --mime-type -b 'gemini-meme-3981.jpg' | grep -Eq '^image/(jpeg|png)$'; then echo 'Verified gemini-meme-3981.jpg'; else rm -f 'gemini-meme-3981.jpg'; fi
+          if curl --fail --location --retry 2 --max-time 45 'https://img.aigengtu.com/meme/3823.jpg' -o 'qwen-meme-3823.jpg' && file --mime-type -b 'qwen-meme-3823.jpg' | grep -Eq '^image/(jpeg|png)$'; then echo 'Verified qwen-meme-3823.jpg'; else rm -f 'qwen-meme-3823.jpg'; fi
+          if curl --fail --location --retry 2 --max-time 45 'https://img.aigengtu.com/meme/3984.jpg' -o 'qwen-meme-3984.jpg' && file --mime-type -b 'qwen-meme-3984.jpg' | grep -Eq '^image/(jpeg|png)$'; then echo 'Verified qwen-meme-3984.jpg'; else rm -f 'qwen-meme-3984.jpg'; fi
+          if curl --fail --location --retry 2 --max-time 45 'https://img.xn--pssy23gqgbz2d718b.com/originals/3b/3b0dfe891c77734349d4fe60aaa519961a95fa7d8b2cbd0b00a90e082e9d9f16.jpg' -o 'gemini-kimono.jpg' && file --mime-type -b 'gemini-kimono.jpg' | grep -Eq '^image/(jpeg|png)$'; then echo 'Verified gemini-kimono.jpg'; else rm -f 'gemini-kimono.jpg'; fi
+          if curl --fail --location --retry 2 --max-time 45 'https://img.xn--pssy23gqgbz2d718b.com/originals/80/809dedbecdb1bf86b8f49683984e7b3e751353fb2f76e7a7a717fc08c9b23f9a.png' -o 'gemini-morning-stretch.png' && file --mime-type -b 'gemini-morning-stretch.png' | grep -Eq '^image/(jpeg|png)$'; then echo 'Verified gemini-morning-stretch.png'; else rm -f 'gemini-morning-stretch.png'; fi
+          if curl --fail --location --retry 2 --max-time 45 'https://img.xn--pssy23gqgbz2d718b.com/originals/dd/dd6fb0026954c1d8988d73e2e43a0425929c65bca62b34414c559700cc0ce340.png' -o 'qwen-chin-in-hand.png' && file --mime-type -b 'qwen-chin-in-hand.png' | grep -Eq '^image/(jpeg|png)$'; then echo 'Verified qwen-chin-in-hand.png'; else rm -f 'qwen-chin-in-hand.png'; fi
+          git add -- .
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import verified character illustrations'
+            git push origin HEAD:qlab-image-import-20261211
+          fi
